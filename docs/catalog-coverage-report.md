@@ -1,4 +1,4 @@
-# Sheet D&D — Auditoria de cobertura dos catálogos locais
+﻿# Sheet D&D — Auditoria de cobertura dos catálogos locais
 
 **Regras-alvo:** D&D 5e 2014. O diretório-fonte importado foi exclusivamente `src/2014/en`; nenhum registro de 2024 foi usado.
 
@@ -54,3 +54,6 @@
 ### Wikidot e licença
 
 As 71 páginas foram consultadas e as 373 descrições foram associadas pelo título da característica, contexto da página, nível e estruturas de opções. Páginas usadas são as URLs em descriptionSource de cada registro. O rodapé dessas páginas declara CC BY-SA 3.0; os Termos do site também declaram que contribuições de usuários são licenciadas sob MIT. Para evitar atribuir a licença MIT do site a conteúdo de terceiros, a atribuição de cada descrição registra CC BY-SA 3.0 e a permissão não comercial relatada pelo usuário. Não foram consultadas páginas de subclasses de 2024, UA ou fontes fora do catálogo PHB/XGE existente. A decisão sobre redistribuição externa continua sujeita aos limites da autorização do usuário e às condições CC BY-SA aplicáveis.
+
+
+

@@ -35,3 +35,4 @@ export function characterClassByValue(value: string) {
     normalize(item.apiName) === normalized || item.aliases.some(alias => normalize(alias) === normalized)
   )
 }
+

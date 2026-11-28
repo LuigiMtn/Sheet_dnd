@@ -23,6 +23,7 @@ type Props = {
   onResourceChange: (id: string, remaining: number) => void
   onRest: (rest: 'shortRest' | 'longRest') => void
   attributes: Record<string, number>
+  readOnly?: boolean
 }
 
 const recoveryLabels: Record<ResourceRecovery, string> = {
@@ -50,6 +51,7 @@ function FeatureGroup({
   resourceStates,
   onResourceChange,
   attributes,
+  readOnly,
 }: {
   title: string
   record: ClassFeatureCatalogRecord | null
@@ -59,6 +61,7 @@ function FeatureGroup({
   resourceStates: Props['resourceStates']
   onResourceChange: Props['onResourceChange']
   attributes: Props['attributes']
+  readOnly: boolean
 }) {
   const [expanded, setExpanded] = useState<string[]>([])
   if (!record) return null
@@ -99,10 +102,10 @@ function FeatureGroup({
               {resource && maximum !== null && remaining !== null && recovery && <div className="feature-resource" aria-label={`${remaining} de ${maximum} usos; recupera em ${recoveryLabels[recovery]}`}>
                 <strong>{remaining} / {maximum} usos</strong>
                 {maximum <= 10 && <span className="resource-pips" aria-hidden="true">{Array.from({ length: maximum }, (_, index) => <i className={index < remaining ? 'filled' : ''} key={index} />)}</span>}
-                <div className="resource-actions">
+                {!readOnly && <div className="resource-actions">
                   <button type="button" onClick={() => onResourceChange(resourceId!, remaining - 1)} disabled={remaining <= 0}>Usar</button>
                   <button type="button" onClick={() => onResourceChange(resourceId!, maximum)} disabled={remaining >= maximum}>Repor</button>
-                </div>
+                </div>}
                 <span className="resource-recovery">Recupera: {recoveryLabels[recovery]}</span>
               </div>}
               <button type="button" className="class-feature-toggle" aria-expanded={isExpanded} onClick={() => toggle(id)}>
@@ -112,7 +115,7 @@ function FeatureGroup({
               {feature.description
                 ? <p className="class-feature-description">{feature.description}</p>
                 : <p className="muted">O catálogo local não fornece descrição para esta característica.</p>}
-              <label className="class-feature-choice">
+              {!readOnly ? <label className="class-feature-choice">
                 Escolha do jogador (opcional)
                 <input
                   value={choices[id]?.selection ?? ''}
@@ -120,7 +123,7 @@ function FeatureGroup({
                   maxLength={200}
                   placeholder="Registre uma opção pelo nome"
                 />
-              </label>
+              </label> : choices[id]?.selection && <p className="class-feature-choice-readonly">Escolha: {choices[id].selection}</p>}
             </div>}
             </article>
           </li>
@@ -137,6 +140,7 @@ function LocalSubclassFeatures({
   resourceStates,
   onResourceChange,
   attributes,
+  readOnly,
 }: {
   subclass: LocalSubclass
   level: number
@@ -145,6 +149,7 @@ function LocalSubclassFeatures({
   resourceStates: Props['resourceStates']
   onResourceChange: Props['onResourceChange']
   attributes: Props['attributes']
+  readOnly: boolean
 }) {
   const [expanded, setExpanded] = useState<string[]>([])
   const features = subclass.features.filter(feature => feature.level <= level)
@@ -173,10 +178,10 @@ function LocalSubclassFeatures({
               {resource && maximum !== null && remaining !== null && recovery && <div className="feature-resource" aria-label={`${remaining} de ${maximum} usos; recupera em ${recoveryLabels[recovery]}`}>
                 <strong>{resource.name}: {remaining} / {maximum}</strong>
                 {maximum <= 10 && <span className="resource-pips" aria-hidden="true">{Array.from({ length: maximum }, (_, index) => <i className={index < remaining ? 'filled' : ''} key={index} />)}</span>}
-                <div className="resource-actions">
+                {!readOnly && <div className="resource-actions">
                   <button type="button" onClick={() => onResourceChange(resourceId!, remaining - 1)} disabled={remaining <= 0}>Usar</button>
                   <button type="button" onClick={() => onResourceChange(resourceId!, maximum)} disabled={remaining >= maximum}>Repor</button>
-                </div>
+                </div>}
                 <span className="resource-recovery">Recupera: {recoveryLabels[recovery]}</span>
               </div>}
               <button type="button" className="class-feature-toggle" aria-expanded={expandedCard} onClick={() => toggle(feature.id)}>{expandedCard ? 'Ocultar detalhes' : 'Ver detalhes'}</button>
@@ -193,6 +198,7 @@ function LocalSubclassFeatures({
                   const saved = choices[key]
                   const unlockedAdditional = choice.additionalChoices?.filter(item => item.level <= level).reduce((total, item) => total + item.count, 0) ?? 0
                   const allowedChoices = choice.maximum + unlockedAdditional
+                  if (readOnly) return <p className="class-feature-choice-readonly" key={choice.id}>{choice.label}: {(saved?.selections ?? (saved?.selection ? [saved.selection] : [])).join(', ') || 'Nenhuma escolha registrada.'}</p>
                   if (!choice.options.length) return <label className="class-feature-choice" key={choice.id}>{choice.label} (registre pelo nome)
                     <input value={choice.maximum > 1 ? saved?.selections?.join(', ') ?? saved?.selection ?? '' : saved?.selection ?? ''} onChange={event => {
                       if (choice.maximum > 1) onChoiceChange(key, { selections: event.target.value.split(',').map(item => item.trim()).filter(Boolean).slice(0, allowedChoices) })
@@ -219,18 +225,18 @@ function LocalSubclassFeatures({
 }
 
 export default function ClassFeatures(props: Props) {
-  const { classRecord, subclassRecord, localSubclass, classTitle, showRestActions = true, level, loading, error, choices, onChoiceChange, selectedSubclassUnavailable, resourceStates, onResourceChange, onRest, attributes } = props
+  const { classRecord, subclassRecord, localSubclass, classTitle, showRestActions = true, level, loading, error, choices, onChoiceChange, selectedSubclassUnavailable, resourceStates, onResourceChange, onRest, attributes, readOnly = false } = props
   return <section className="panel class-features-panel" aria-labelledby="class-features-title">
     <h2 id="class-features-title">Habilidades de Classe</h2>
-    {showRestActions && (classRecord || localSubclass) && <div className="feature-rest-actions" aria-label="Recuperar recursos">
+    {!readOnly && showRestActions && (classRecord || localSubclass) && <div className="feature-rest-actions" aria-label="Recuperar recursos">
       <button type="button" onClick={() => onRest('shortRest')}>Descanso curto</button>
       <button type="button" onClick={() => onRest('longRest')}>Descanso longo</button>
     </div>}
     {loading && <p className="muted" role="status">Carregando características locais…</p>}
     {error && <p className="notice" role="alert">{error}</p>}
-    {classRecord && !error && <FeatureGroup title={classTitle ? `Classe: ${classTitle}` : 'Classe principal'} record={classRecord} level={level} choices={choices} onChoiceChange={(id, selection) => onChoiceChange(id, { selection })} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} />}
-    {localSubclass && <LocalSubclassFeatures subclass={localSubclass} level={level} choices={choices} onChoiceChange={onChoiceChange} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} />}
-    {!localSubclass && subclassRecord && !error && <FeatureGroup title={`Subclasse: ${subclassRecord.name}`} record={subclassRecord} level={level} choices={choices} onChoiceChange={(id, selection) => onChoiceChange(id, { selection })} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} />}
+    {classRecord && !error && <FeatureGroup title={classTitle ? `Classe: ${classTitle}` : 'Classe principal'} record={classRecord} level={level} choices={choices} onChoiceChange={(id, selection) => onChoiceChange(id, { selection })} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} readOnly={readOnly} />}
+    {localSubclass && <LocalSubclassFeatures subclass={localSubclass} level={level} choices={choices} onChoiceChange={onChoiceChange} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} readOnly={readOnly} />}
+    {!localSubclass && subclassRecord && !error && <FeatureGroup title={`Subclasse: ${subclassRecord.name}`} record={subclassRecord} level={level} choices={choices} onChoiceChange={(id, selection) => onChoiceChange(id, { selection })} resourceStates={resourceStates} onResourceChange={onResourceChange} attributes={attributes} readOnly={readOnly} />}
     {selectedSubclassUnavailable && <p className="muted class-feature-status">O catálogo local não possui as habilidades da subclasse selecionada. As habilidades gerais da classe continuam disponíveis.</p>}
     {!loading && !error && !classRecord && !localSubclass && <p className="muted">Selecione uma classe compatível para consultar as habilidades.</p>}
   </section>

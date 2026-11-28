@@ -1,4 +1,4 @@
-import { getMagicItemById, listMagicItems } from './magicItemCatalog.ts'
+﻿import { getMagicItemById, listMagicItems } from './magicItemCatalog.ts'
 import { getEquipmentStats } from './equipmentStats.ts'
 import equipmentCatalogJson from '../data/equipment_5e_2014.json' with { type: 'json' }
 import { canonicalEquipmentId, EQUIPMENT_DISPLAY_ALIASES } from './inventoryCatalogManifest.ts'
@@ -391,3 +391,4 @@ export function formatWeightLb(value: number): string {
 export function formatGoldFromCp(valueCp: number): string {
   return `${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(valueCp / 100)} PO`
 }
+

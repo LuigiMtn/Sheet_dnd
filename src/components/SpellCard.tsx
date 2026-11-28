@@ -27,6 +27,7 @@ type Props = {
   spell: SpellCardData
   action: ReactNode
   classLabel?: string
+  readOnly?: boolean
 }
 
 function circleLabel(level: number | null) {
@@ -34,7 +35,7 @@ function circleLabel(level: number | null) {
   return level === 0 ? 'Truque' : `${level}º`
 }
 
-export default function SpellCard({ spell, action, classLabel }: Props) {
+export default function SpellCard({ spell, action, classLabel, readOnly = false }: Props) {
   const [expanded, setExpanded] = useState(false)
   const catalogSpell = spell.key ? getLocalSpellByKey(spell.key) : undefined
   const fullSpell = { ...catalogSpell, ...spell }
@@ -60,7 +61,7 @@ export default function SpellCard({ spell, action, classLabel }: Props) {
           <button type="button" className="text-button" aria-expanded={expanded} aria-controls={detailsId} onClick={() => setExpanded(value => !value)}>
             {expanded ? 'Ocultar detalhes' : 'Detalhes'}
           </button>
-          {action}
+          {!readOnly && action}
         </div>
         {expanded && (
           <div id={detailsId} className="spell-card-details">

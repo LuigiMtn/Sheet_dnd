@@ -41,6 +41,7 @@ type Props = {
   inventory: InventorySheet
   onChange: Dispatch<SetStateAction<InventorySheet>>
   strength: number
+  readOnly?: boolean
 }
 
 type ItemDraft = {
@@ -145,7 +146,7 @@ function draftFromItem(item: InventoryItem): ItemDraft {
   }
 }
 
-export default function InventorySection({ inventory, onChange, strength }: Props) {
+export default function InventorySection({ inventory, onChange, strength, readOnly = false }: Props) {
   const [coinInputs, setCoinInputs] = useState<Record<string, string>>(() => Object.fromEntries(COINS.map(coin => [coin.key, String(inventory.coins[coin.key])])))
   const [draft, setDraft] = useState<ItemDraft>(emptyDraft)
   const [modalOpen, setModalOpen] = useState(false)
@@ -385,7 +386,7 @@ export default function InventorySection({ inventory, onChange, strength }: Prop
           <h3><Coins size={16} /> Moedas</h3>
           <div className="coin-grid">
             {COINS.map(coin => <label key={coin.key} title={coin.name}><span>{coin.short}</span>
-              <input aria-label={`${coin.name} (${coin.short})`} type="text" inputMode="numeric" pattern="[0-9]*" value={coinInputs[coin.key] ?? String(inventory.coins[coin.key])} onChange={event => changeCoinInput(coin.key, event.target.value)} onBlur={() => commitCoinInput(coin.key)} />
+              <input aria-label={`${coin.name} (${coin.short})`} type="text" inputMode="numeric" pattern="[0-9]*" value={coinInputs[coin.key] ?? String(inventory.coins[coin.key])} onChange={event => changeCoinInput(coin.key, event.target.value)} onBlur={() => commitCoinInput(coin.key)} disabled={readOnly} />
             </label>)}
           </div>
           <p className="inventory-subtotal">Equivalente total: <strong>{formatGoldFromCp(getTotalCoinValueCp(inventory.coins))}</strong> · {formatWeightLb(coinTotal / 50)}</p>
@@ -404,7 +405,7 @@ export default function InventorySection({ inventory, onChange, strength }: Prop
         </section>
       </div>
 
-      <details className="inventory-rules">
+      {!readOnly && <details className="inventory-rules">
         <summary>Configurações de carga</summary>
         <div className="inventory-settings-grid">
           <label>Tamanho
@@ -416,15 +417,15 @@ export default function InventorySection({ inventory, onChange, strength }: Prop
           <label>Ajuste manual de capacidade (lb)<input type="number" step="0.5" value={inventory.carryingCapacityAdjustmentLb} onChange={event => patchInventory({ carryingCapacityAdjustmentLb: Number(event.target.value) || 0 })} /></label>
           <label className="inventory-checkbox"><input type="checkbox" checked={inventory.useVariantEncumbrance} onChange={event => patchInventory({ useVariantEncumbrance: event.target.checked })} /> Usar regra variante de sobrecarga</label>
         </div>
-      </details>
+      </details>}
 
       <div className="inventory-items-heading">
         <div><h3><Package size={16} /> Seus itens</h3><span>{inventory.items.length} {inventory.items.length === 1 ? 'item' : 'itens'}</span></div>
-        <button type="button" className="secondary inventory-add-button" onClick={() => { selectCatalogTab('all'); setDraft(emptyDraft); setModalOpen(true); setFormError('') }}><Plus size={15} /> Adicionar item</button>
+        {!readOnly && <button type="button" className="secondary inventory-add-button" onClick={() => { selectCatalogTab('all'); setDraft(emptyDraft); setModalOpen(true); setFormError('') }}><Plus size={15} /> Adicionar item</button>}
       </div>
       <p className={attunedCount > inventory.attunementLimit ? 'inventory-attunement-line is-over' : 'inventory-attunement-line'}>Sintonização: {attunedCount} / {inventory.attunementLimit}{attunedCount > inventory.attunementLimit ? ' · acima do limite configurado' : ''}</p>
-      {inventoryNotice && <p className="muted inventory-notice" role="status">{inventoryNotice}</p>}
-      {inventory.items.length === 0 ? <div className="inventory-empty"><Package size={20} /><p>Nenhum item no inventário ainda.</p><button type="button" className="secondary" onClick={() => { selectCatalogTab('all'); setDraft(emptyDraft); setModalOpen(true) }}>Adicionar primeiro item</button></div> : <>
+      {!readOnly && inventoryNotice && <p className="muted inventory-notice" role="status">{inventoryNotice}</p>}
+      {inventory.items.length === 0 ? <div className="inventory-empty"><Package size={20} /><p>Nenhum item no inventário ainda.</p>{!readOnly && <button type="button" className="secondary" onClick={() => { selectCatalogTab('all'); setDraft(emptyDraft); setModalOpen(true) }}>Adicionar primeiro item</button>}</div> : <>
         <div className="inventory-filter-chips" role="group" aria-label="Filtrar tipo de item">
           {[['all', 'Todos'], ['equipped', 'Equipados'], ['consumables', 'Consumíveis'], ['magical', 'Mágicos']].map(([value, label]) => <button type="button" key={value} className={(value === 'all' ? itemType === 'all' && itemStatus === 'all' : value === 'equipped' ? itemStatus === 'equipped' : itemType === value) ? 'active' : ''} onClick={() => { if (value === 'equipped') { setItemStatus(itemStatus === 'equipped' ? 'all' : 'equipped'); setItemType('all') } else { setItemType(value as typeof itemType); setItemStatus('all') } }}>{label}</button>)}
         </div>
@@ -468,14 +469,16 @@ export default function InventorySection({ inventory, onChange, strength }: Prop
               {itemDescription && <p className="inventory-owned-summary">{itemDescription}</p>}
               <div className="inventory-owned-meta"><span>{totalWeight === null ? 'Peso não informado' : `Peso total ${formatWeightLb(totalWeight)}`}</span>{item.valueCp != null && <span>{formatGoldFromCp(item.valueCp)}</span>}</div>
               <div className="inventory-owned-actions">
+                {!readOnly && <>
                 {requiresAttunement && <label className={`inventory-attunement-toggle${attuned ? ' is-attuned' : ''}`}>
                   <input type="checkbox" checked={attuned} aria-label={`${attuned ? 'Remover sintonização de' : 'Sintonizar'} ${item.name}`} onChange={event => toggleAttunement(item, event.target.checked)} />
                   <span>{attuned ? 'Sintonizado' : 'Sintonizar'}</span>
                 </label>}
                 {isEquippableInventoryItem(item) && <button type="button" className="inventory-action inventory-equip-toggle" aria-pressed={item.equipped} onClick={() => toggleEquipped(item.id)}>{item.equipped ? 'Desequipar' : 'Equipar'}</button>}
+                </>}
                 <button type="button" className="inventory-action" aria-expanded={expanded} aria-controls={`inventory-extra-${item.id}`} onClick={() => setExpandedItemId(expanded ? null : item.id)}>{expanded ? 'Ocultar' : 'Mais'}</button>
               </div>
-              {expanded && <div className="inventory-item-details" id={`inventory-extra-${item.id}`}>
+              {expanded && <fieldset disabled={readOnly} className="inventory-item-details" id={`inventory-extra-${item.id}`}>
                 <div className="inventory-detail-grid">
                   <span><small>Quantidade</small><strong>{item.quantity}</strong></span>
                   <span><small>Peso total</small><strong>{totalWeight === null ? 'Não informado' : formatWeightLb(totalWeight)}</strong></span>
@@ -496,14 +499,14 @@ export default function InventorySection({ inventory, onChange, strength }: Prop
                 {item.valueCp != null && <p className="inventory-detail-text"><strong>Valor:</strong> {formatGoldFromCp(item.valueCp)}</p>}
                 {item.notes && <p className="inventory-detail-text"><strong>Observações:</strong> {item.notes}</p>}
                 {containers.length > 0 && <label className="inventory-container-select">Dentro de recipiente<select value={item.containerId ?? ''} onChange={event => { const containerId = event.target.value || null; if (!canPlaceInContainer(inventory.items, item.id, containerId)) return; const container = inventory.items.find(entry => entry.id === containerId); updateItem(item.id, current => ({ ...current, containerId, ...(container?.location === 'carried' ? { location: 'carried' } : {}) })) }}><option value="">Nenhum</option>{containers.map(container => <option key={container.id} value={container.id}>{container.name}</option>)}</select></label>}
-                <div className="inventory-item-actions"><button type="button" className="inventory-action" onClick={() => openForEdit(item)}><Pencil size={14} />Editar item</button><button type="button" className="inventory-action" onClick={() => duplicateItem(item)}><Package size={14} />Duplicar</button><button type="button" className="inventory-action danger" onClick={() => removeItem(item)}><Trash2 size={14} />Remover</button></div>
-              </div>}
+                {!readOnly && <div className="inventory-item-actions"><button type="button" className="inventory-action" onClick={() => openForEdit(item)}><Pencil size={14} />Editar item</button><button type="button" className="inventory-action" onClick={() => duplicateItem(item)}><Package size={14} />Duplicar</button><button type="button" className="inventory-action danger" onClick={() => removeItem(item)}><Trash2 size={14} />Remover</button></div>}
+              </fieldset>}
             </li>
           })}
         </ul>
       )}
 
-      {modalOpen && <div className="inventory-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setModalOpen(false) }}>
+      {!readOnly && modalOpen && <div className="inventory-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setModalOpen(false) }}>
         <section className="inventory-modal" data-inventory-tab={inventoryTab} role="dialog" aria-modal="true" aria-labelledby="inventory-modal-title" onKeyDown={event => { if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('input:not([type="checkbox"]):not([type="button"]), select')) event.preventDefault() }}>
           <div className="inventory-modal-heading"><div><h3 id="inventory-modal-title">{draft.id ? 'Editar item' : 'Adicionar item'}</h3><p className="muted">Catálogo local de equipamentos e itens mágicos do SRD 5.1 (regras de 2014).</p></div><button type="button" className="inventory-close" onClick={() => setModalOpen(false)} aria-label="Fechar">×</button></div>
           {!draft.id && <div className="inventory-tabs" role="tablist" aria-label="Origem dos itens"><button type="button" role="tab" aria-selected={inventoryTab === 'all'} className={inventoryTab === 'all' ? 'active' : ''} onClick={() => selectCatalogTab('all')}>Todos</button><button type="button" role="tab" aria-selected={inventoryTab === 'equipment'} className={inventoryTab === 'equipment' ? 'active' : ''} onClick={() => selectCatalogTab('equipment')}>Equipamentos</button><button type="button" role="tab" aria-selected={inventoryTab === 'magic'} className={inventoryTab === 'magic' ? 'active' : ''} onClick={() => selectCatalogTab('magic')}>Itens mágicos</button><button type="button" role="tab" aria-selected={inventoryTab === 'custom'} className={inventoryTab === 'custom' ? 'active' : ''} onClick={() => selectCatalogTab('custom')}>Personalizado</button></div>}

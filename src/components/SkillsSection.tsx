@@ -1,10 +1,12 @@
 import { SKILLS, signedSkillBonus, skillBonus, type CharacterAttributes, type SkillId, type SkillState, type SkillsState } from '../lib/skills'
+import { displayText } from '../lib/displayText'
 
 type Props = {
   attributes: CharacterAttributes
   proficiencyBonus: number
   skills: SkillsState
   onChange: (id: SkillId, state: SkillState) => void
+  readOnly?: boolean
 }
 
 const ABILITY_GROUPS = [
@@ -16,7 +18,23 @@ const ABILITY_GROUPS = [
   { key: 'charisma', label: 'Carisma', short: 'CAR' },
 ] as const
 
-export default function SkillsSection({ attributes, proficiencyBonus, skills, onChange }: Props) {
+export default function SkillsSection({ attributes, proficiencyBonus, skills, onChange, readOnly = false }: Props) {
+  if (readOnly) return <fieldset className="sheet-section skills-section master-readonly-section">
+    <legend>Perícias</legend>
+    <div className="master-skill-grid">
+      {SKILLS.map(skill => {
+        const state = skills[skill.id]
+        const bonus = skillBonus(skill, state, attributes, proficiencyBonus)
+        return <article className="master-skill-row" key={skill.id}>
+          <strong>{displayText(skill.name)}</strong>
+          {state.proficiency !== 'none' && <span className="master-proficiency-badge">{state.proficiency === 'expertise' ? 'Expertise' : 'Proficiência'}</span>}
+          {state.otherBonus !== 0 && <small>Ajuste {signedSkillBonus(state.otherBonus)}</small>}
+          <b>{signedSkillBonus(bonus)}</b>
+        </article>
+      })}
+    </div>
+  </fieldset>
+
   return <fieldset className="sheet-section skills-section">
     <legend>Perícias</legend>
     <div className="skill-ability-groups">
@@ -37,7 +55,7 @@ export default function SkillsSection({ attributes, proficiencyBonus, skills, on
             </div>
             <strong className="skill-total" aria-live="polite">{signedSkillBonus(bonus)}</strong>
           </div>
-          <div className="skill-proficiency-controls">
+          {readOnly ? <p className="muted read-only-proficiencies">{state.proficiency === 'expertise' ? 'Expertise' : state.proficiency === 'proficient' ? 'Proficiência' : 'Sem proficiência'} · Ajuste {signedSkillBonus(state.otherBonus)}</p> : <div className="skill-proficiency-controls">
             <label className="skill-proficiency-check"><input
               type="checkbox"
               checked={state.proficiency !== 'none'}
@@ -57,13 +75,13 @@ export default function SkillsSection({ attributes, proficiencyBonus, skills, on
                 proficiency: event.target.checked ? 'expertise' : 'proficient',
               })}
             />Expertise</label>
-          </div>
-          <details className="skill-adjustment-details">
+          </div>}
+          {!readOnly && <details className="skill-adjustment-details">
             <summary>Ajuste adicional <span>{signedSkillBonus(state.otherBonus)}</span></summary>
             <label>Ajuste numérico de {skill.name}
               <input aria-label={`Ajuste adicional de ${skill.name}`} type="number" step="any" value={state.otherBonus} onChange={event => onChange(skill.id, { ...state, otherBonus: event.target.value === '' ? 0 : Number(event.target.value) })} />
             </label>
-          </details>
+          </details>}
         </article>
       })}</div>}
         </section>

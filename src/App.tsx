@@ -1,6 +1,6 @@
 ﻿
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Backpack, BookOpen, Sparkles, UserRound } from 'lucide-react'
+import { Backpack, BookOpen, Copy, MessageSquare, Settings, Sparkles, UserRound, Users } from 'lucide-react'
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -12,6 +12,8 @@ import { spellcastingStatsForClasses } from './lib/spellcastingStats'
 import SkillsSection from './components/SkillsSection'
 import SavingThrowsSection from './components/SavingThrowsSection'
 import InventorySection from './components/InventorySection'
+import MasterCharacterViewer, { type MasterCharacter } from './components/MasterCharacterViewer'
+import CampaignUpdates from './components/CampaignUpdates'
 import { ALLOWED_SPELL_DOCUMENTS, type CharacterSpell } from './lib/spellCatalog'
 import { CHARACTER_CLASSES, CHARACTER_RACES, characterClassByValue } from './lib/characterOptions'
 import { getClassRecord, type StoredSubclass } from './lib/classCatalog'
@@ -58,7 +60,8 @@ type Character = {
   updated_at?: string | null
 }
 
-type PlayerSectionTab = 'spells' | 'sheet' | 'features' | 'inventory'
+type PlayerSectionTab = 'spells' | 'sheet' | 'features' | 'inventory' | 'updates'
+type MasterSectionTab = 'characters' | 'updates' | 'settings'
 
 const ATTRIBUTES = [
   { key: 'strength', label: 'Força', short: 'FOR' },
@@ -295,14 +298,46 @@ export default function App() {
   const [resourceStates, setResourceStates] = useState<Record<string, { remaining: number }>>({})
   const [spellSlotStates, setSpellSlotStates] = useState<SpellSlotState>({})
   const [loadingCharacters, setLoadingCharacters] = useState(false)
+  const [activeMasterTab, setActiveMasterTab] = useState<MasterSectionTab>('characters')
+  const [viewedCharacter, setViewedCharacter] = useState<MasterCharacter | null>(null)
+  const [loadingViewedCharacter, setLoadingViewedCharacter] = useState(false)
+  const [viewCharacterError, setViewCharacterError] = useState('')
+  const [inviteCopyMessage, setInviteCopyMessage] = useState('')
 
   const selectedCampaign = campaigns.find(
     campaign => campaign.id === selectedCampaignId
   )
 
-  useEffect(() => {
-    setActivePlayerTab('sheet')
-  }, [selectedCampaignId])
+  async function openMasterCharacter(characterId: string) {
+    if (!selectedCampaign || selectedCampaign.role !== 'master') return
+    setViewedCharacter(null)
+    setViewCharacterError('')
+    setLoadingViewedCharacter(true)
+    try {
+      const { data, error } = await supabase
+        .from('characters')
+        .select('id, user_id, name, class_name, level, sheet, updated_at')
+        .eq('id', characterId)
+        .eq('campaign_id', selectedCampaign.id)
+        .maybeSingle()
+      if (error) throw error
+      if (!data) throw new Error('A ficha não está disponível para esta conta ou campanha. Verifique o vínculo e as permissões de leitura do Supabase.')
+      setViewedCharacter(data as MasterCharacter)
+    } catch (error) {
+      setViewCharacterError(error instanceof Error ? error.message : 'Não foi possível carregar a ficha. Verifique as permissões de leitura do Supabase.')
+    } finally {
+      setLoadingViewedCharacter(false)
+    }
+  }
+
+  async function copyCampaignInviteCode() {
+    try {
+      await navigator.clipboard.writeText(selectedCampaign?.invite_code ?? '')
+      setInviteCopyMessage('Código de convite copiado.')
+    } catch {
+      setInviteCopyMessage('Não foi possível copiar automaticamente. Selecione e copie o código exibido.')
+    }
+  }
   const characterClasses: CharacterClassEntry[] = characterClassId
     ? [{ id: characterClassId, classKey: characterClassId, level: characterLevel, subclassId: characterSubclass?.key ?? null }, ...additionalClasses]
     : [...additionalClasses]
@@ -1284,6 +1319,11 @@ export default function App() {
             className="secondary"
             onClick={() => {
               if (!confirmPendingDraftExit()) return
+              setActivePlayerTab('sheet')
+              setActiveMasterTab('characters')
+              setViewedCharacter(null)
+              setViewCharacterError('')
+              setInviteCopyMessage('')
               setSelectedCampaignId(null)
               setMessage('')
             }}
@@ -1309,38 +1349,33 @@ export default function App() {
 
           {loadingCharacters ? (
             <p className="muted">Carregando personagens...</p>
-          ) : isMaster ? (
-            <section className="panel">
-              <h2>Personagens cadastrados</h2>
-
-              <table className="characters-table">
-                <thead>
-                  <tr>
-                    <th>Nome</th>
-                    <th>Classe</th>
-                    <th>Nível</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {characters.length === 0 ? (
-                    <tr>
-                      <td colSpan={3}>
-                        Nenhum personagem cadastrado.
-                      </td>
-                    </tr>
-                  ) : (
-                    characters.map(character => (
-                      <tr key={character.id}>
-                        <td>{character.name}</td>
-                        <td><span className="table-class-name"><ClassIcon classId={character.class_name} size={16} />{character.class_name}</span></td>
-                        <td>{character.level}</td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </section>
+          ) : isMaster ? viewedCharacter ? (
+            <>
+              {viewCharacterError && <p className="notice" role="alert">{viewCharacterError}</p>}
+              <MasterCharacterViewer character={viewedCharacter} onBack={() => setViewedCharacter(null)} />
+            </>
+          ) : (
+            <>
+              <nav className="master-section-tabs" role="tablist" aria-label="Seções do painel do mestre">
+                <button type="button" role="tab" aria-selected={activeMasterTab === 'characters'} className={activeMasterTab === 'characters' ? 'active' : ''} onClick={() => setActiveMasterTab('characters')}><Users size={16} />Personagens</button>
+                <button type="button" role="tab" aria-selected={activeMasterTab === 'updates'} className={activeMasterTab === 'updates' ? 'active' : ''} onClick={() => setActiveMasterTab('updates')}><MessageSquare size={16} />Atualizações</button>
+                <button type="button" role="tab" aria-selected={activeMasterTab === 'settings'} className={activeMasterTab === 'settings' ? 'active' : ''} onClick={() => setActiveMasterTab('settings')}><Settings size={16} />Configurações</button>
+              </nav>
+              {activeMasterTab === 'characters' && <section className="panel master-characters-panel">
+                <div className="master-panel-heading"><div><h2>Personagens</h2><p className="muted">Fichas registradas nesta campanha. Abra uma ficha para consultar seus detalhes.</p></div><span>{characters.length}</span></div>
+                <div className="master-character-grid">
+                  {characters.length === 0 ? <p className="muted">Nenhum personagem cadastrado.</p> : characters.map(character => <article className="master-character-card" key={character.id}>
+                    <div className="master-character-card-title"><ClassIcon classId={character.class_name} size={21} /><div><h3>{character.name}</h3><p>{character.class_name} · Nível {character.level}</p></div></div>
+                    <button type="button" className="secondary" onClick={() => void openMasterCharacter(character.id)} disabled={loadingViewedCharacter}><UserRound size={15} /> Ver ficha</button>
+                  </article>)}
+                </div>
+                {loadingViewedCharacter && <p className="muted" role="status">Carregando ficha…</p>}
+                {viewCharacterError && <p className="notice" role="alert">{viewCharacterError}</p>}
+                <p className="master-panel-footnote">O cadastro atual não possui um campo de estado vivo/morto confirmado. Nenhum personagem é removido ou ocultado automaticamente.</p>
+              </section>}
+              {activeMasterTab === 'updates' && <CampaignUpdates key={selectedCampaign.id} campaignId={selectedCampaign.id} authorId={user.id} canManage />}
+              {activeMasterTab === 'settings' && <section className="panel master-settings-panel"><h2>Configurações da campanha</h2><div className="master-setting-row"><div><small>Nome da campanha</small><strong>{selectedCampaign.name}</strong></div></div><div className="master-setting-row"><div><small>Código de convite</small><strong className="invite-code-value">{selectedCampaign.invite_code}</strong></div><button type="button" className="secondary" onClick={() => void copyCampaignInviteCode()}><Copy size={15} />Copiar código</button></div>{inviteCopyMessage && <p className="muted" role="status">{inviteCopyMessage}</p>}</section>}
+            </>
           ) : (
             <>
               <nav className="player-section-tabs" role="tablist" aria-label="Seções da ficha">
@@ -1355,6 +1390,9 @@ export default function App() {
                 </button>
                 <button type="button" role="tab" id="player-tab-inventory" aria-controls="player-panel-inventory" aria-selected={activePlayerTab === 'inventory'} tabIndex={0} className={activePlayerTab === 'inventory' ? 'active' : ''} onClick={() => setActivePlayerTab('inventory')}>
                   <Backpack size={16} aria-hidden="true" /> Inventário
+                </button>
+                <button type="button" role="tab" id="player-tab-updates" aria-controls="player-panel-updates" aria-selected={activePlayerTab === 'updates'} tabIndex={0} className={activePlayerTab === 'updates' ? 'active' : ''} onClick={() => setActivePlayerTab('updates')}>
+                  <MessageSquare size={16} aria-hidden="true" /> Atualizações
                 </button>
               </nav>
               <section className="panel character-form">
@@ -1581,6 +1619,9 @@ export default function App() {
 
                   <div id="player-panel-inventory" role="tabpanel" aria-labelledby="player-tab-inventory" hidden={activePlayerTab !== 'inventory'}>
                   <InventorySection key={myCharacter?.id ?? selectedCampaign?.id ?? 'new-character'} inventory={inventory} onChange={setInventory} strength={attributes.strength} />
+                  </div>
+                  <div id="player-panel-updates" role="tabpanel" aria-labelledby="player-tab-updates" hidden={activePlayerTab !== 'updates'}>
+                    <CampaignUpdates key={selectedCampaign.id} campaignId={selectedCampaign.id} authorId={user.id} canManage={selectedCampaign.role === 'master'} />
                   </div>
 
                   <div id="player-panel-features" role="tabpanel" aria-labelledby="player-tab-features" hidden={activePlayerTab !== 'features'}>
@@ -1850,6 +1891,11 @@ export default function App() {
                 className="secondary"
                 onClick={() => {
                   if (!confirmPendingDraftExit()) return
+                  setActivePlayerTab('sheet')
+                  setActiveMasterTab('characters')
+                  setViewedCharacter(null)
+                  setViewCharacterError('')
+                  setInviteCopyMessage('')
                   setSelectedCampaignId(campaign.id)
                   setCharacters([])
                   setMessage('')

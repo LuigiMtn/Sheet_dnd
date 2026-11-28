@@ -7,9 +7,10 @@ type Props = {
   states: SpellSlotState
   onChange: (id: string, remaining: number) => void
   spellcastingStats: SpellcastingStats[]
+  readOnly?: boolean
 }
 
-export default function SpellSlots({ slots, states, onChange, spellcastingStats }: Props) {
+export default function SpellSlots({ slots, states, onChange, spellcastingStats, readOnly = false }: Props) {
   if (!slots.length) return null
   return <section className="panel spell-slots-panel" aria-labelledby="spell-slots-title">
     <h2 id="spell-slots-title">Espaços de magia</h2>
@@ -33,10 +34,10 @@ export default function SpellSlots({ slots, states, onChange, spellcastingStats 
           <div className="resource-pips" aria-label={`${remaining} de ${slot.maximum} espaços disponíveis`}>
             {Array.from({ length: slot.maximum }, (_, index) => <i aria-hidden="true" className={index < remaining ? 'filled' : ''} key={index} />)}
           </div>
-          <div className="spell-slot-actions">
+          {!readOnly && <div className="spell-slot-actions">
             <button type="button" onClick={() => onChange(slot.id, remaining - 1)} disabled={remaining === 0}>Usar</button>
             <button type="button" onClick={() => onChange(slot.id, slot.maximum)} disabled={remaining === slot.maximum}>Repor</button>
-          </div>
+          </div>}
         </article>
       })}
     </div>
