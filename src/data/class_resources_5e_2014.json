@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "ruleset": "dnd-5e-2014",
+  "source": "SRD 5.1 and existing PHB/XGE local resource definitions",
+  "resources": [
+    {
+      "id": "barbarian-rage",
+      "name": "Rage",
+      "origin": "Barbarian",
+      "classKey": "srd_barbarian",
+      "featureId": "srd_barbarian_rage",
+      "featureNames": [
+        "Rage"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "formula",
+        "key": "barbarian-rage"
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "bardic-inspiration",
+      "name": "Bardic Inspiration",
+      "origin": "Bard",
+      "classKey": "srd_bard",
+      "featureId": "srd_bard_bardic-inspiration",
+      "featureNames": [
+        "Bardic Inspiration"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "charisma",
+        "minimum": 1
+      },
+      "recovery": "longRest",
+      "recoveryFromLevel": {
+        "level": 5,
+        "recovery": "shortRest"
+      }
+    },
+    {
+      "id": "cleric-channel-divinity",
+      "name": "Channel Divinity",
+      "origin": "Cleric",
+      "classKey": "srd_cleric",
+      "featureId": "srd_cleric_channel-divinity",
+      "featureNames": [
+        "Channel Divinity"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "levelTable",
+        "values": {
+          "2": 1,
+          "6": 2,
+          "18": 3
+        }
+      },
+      "recovery": "shortRest",
+      "resourceId": "channel-divinity"
+    },
+    {
+      "id": "druid-wild-shape",
+      "name": "Wild Shape",
+      "origin": "Druid",
+      "classKey": "srd_druid",
+      "featureId": "srd_druid_wild-shape",
+      "featureNames": [
+        "Wild Shape"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "fixed",
+        "value": 2
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "fighter-action-surge",
+      "name": "Action Surge",
+      "origin": "Fighter",
+      "classKey": "srd_fighter",
+      "featureId": "srd_fighter_action-surge",
+      "featureNames": [
+        "Action Surge"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "levelTable",
+        "values": {
+          "2": 1,
+          "17": 2
+        }
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "monk-ki",
+      "name": "Ki",
+      "origin": "Monk",
+      "classKey": "srd_monk",
+      "featureId": "srd_monk_ki",
+      "featureNames": [
+        "Ki"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "formula",
+        "key": "monk-ki-points"
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "paladin-channel-divinity",
+      "name": "Channel Divinity",
+      "origin": "Paladin",
+      "classKey": "srd_paladin",
+      "featureId": "srd_paladin_channel-divinity",
+      "featureNames": [
+        "Channel Divinity",
+        "Sacred Weapon",
+        "Turn the Tide",
+        "Nature's Wrath",
+        "Abjure Enemy",
+        "Vow of Enmity"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest",
+      "resourceId": "channel-divinity"
+    },
+    {
+      "id": "sorcerer-sorcery-points",
+      "name": "Sorcery Points",
+      "origin": "Sorcerer",
+      "classKey": "srd_sorcerer",
+      "featureId": "srd_sorcerer_sorcery-points",
+      "featureNames": [
+        "Sorcery Points"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "formula",
+        "key": "sorcerer-points"
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "wizard-arcane-recovery",
+      "name": "Arcane Recovery",
+      "origin": "Wizard",
+      "classKey": "srd_wizard",
+      "featureId": "srd_wizard_arcane-recovery",
+      "featureNames": [
+        "Arcane Recovery"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "druid-dream-balm",
+      "name": "Balm of the Summer Court",
+      "origin": "Circle of Dreams",
+      "classKey": "srd_druid",
+      "featureId": "druid:circle-of-dreams:balm-of-the-summer-court",
+      "featureNames": [
+        "Balm of the Summer Court"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "formula",
+        "key": "circle-of-dreams-balm"
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "fighter-superiority-dice",
+      "name": "Superiority Dice",
+      "origin": "Battle Master",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:battle-master:combat-superiority",
+      "featureNames": [
+        "Combat Superiority"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "levelTable",
+        "values": {
+          "3": 4,
+          "7": 5,
+          "15": 6
+        }
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "fighter-arcane-shot",
+      "name": "Arcane Shot",
+      "origin": "Arcane Archer",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:arcane-archer:arcane-shot",
+      "featureNames": [
+        "Arcane Shot"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "fixed",
+        "value": 2
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "fighter-warding-maneuver",
+      "name": "Warding Maneuver",
+      "origin": "Cavalier",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:cavalier:warding-maneuver",
+      "featureNames": [
+        "Warding Maneuver"
+      ],
+      "acquiredAt": 7,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "constitution",
+        "minimum": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "fighter-fighting-spirit",
+      "name": "Fighting Spirit",
+      "origin": "Samurai",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:samurai:fighting-spirit",
+      "featureNames": [
+        "Fighting Spirit"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "levelTable",
+        "values": {
+          "3": 3,
+          "10": 4,
+          "15": 5
+        }
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-fey-presence",
+      "name": "Fey Presence",
+      "origin": "Archfey",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-archfey:fey-presence",
+      "featureNames": [
+        "Fey Presence"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-misty-escape",
+      "name": "Misty Escape",
+      "origin": "Archfey",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-archfey:misty-escape",
+      "featureNames": [
+        "Misty Escape"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-dark-delirium",
+      "name": "Dark Delirium",
+      "origin": "Archfey",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-archfey:dark-delirium",
+      "featureNames": [
+        "Dark Delirium"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-dark-one-luck",
+      "name": "Dark One's Own Luck",
+      "origin": "The Fiend",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-fiend:dark-one-own-luck",
+      "featureNames": [
+        "Dark One's Own Luck"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-hurl-through-hell",
+      "name": "Hurl Through Hell",
+      "origin": "The Fiend",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-fiend:hurl-through-hell",
+      "featureNames": [
+        "Hurl Through Hell"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "warlock-entropic-ward",
+      "name": "Entropic Ward",
+      "origin": "Great Old One",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-great-old-one:entropic-ward",
+      "featureNames": [
+        "Entropic Ward"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-healing-light",
+      "name": "Healing Light",
+      "origin": "Celestial",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-celestial:healing-light",
+      "featureNames": [
+        "Healing Light"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "formula",
+        "key": "celestial-healing-light"
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "warlock-searing-vengeance",
+      "name": "Searing Vengeance",
+      "origin": "Celestial",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-celestial:searing-vengeance",
+      "featureNames": [
+        "Searing Vengeance"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "warlock-hexblade-curse",
+      "name": "Hexblade's Curse",
+      "origin": "The Hexblade",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-hexblade:hexblade-s-curse",
+      "featureNames": [
+        "Hexblade's Curse"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "warlock-accursed-specter",
+      "name": "Accursed Specter",
+      "origin": "The Hexblade",
+      "classKey": "srd_warlock",
+      "featureId": "warlock:the-hexblade:accursed-specter",
+      "featureNames": [
+        "Accursed Specter"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "wizard-portent",
+      "name": "Portent Dice",
+      "origin": "School of Divination",
+      "classKey": "srd_wizard",
+      "featureId": "wizard:school-of-divination:portent",
+      "featureNames": [
+        "Portent"
+      ],
+      "acquiredAt": 2,
+      "maximum": {
+        "type": "levelTable",
+        "values": {
+          "2": 2,
+          "14": 3
+        }
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "wizard-illusory-self",
+      "name": "Illusory Self",
+      "origin": "School of Illusion",
+      "classKey": "srd_wizard",
+      "featureId": "wizard:school-of-illusion:illusory-self",
+      "featureNames": [
+        "Illusory Self"
+      ],
+      "acquiredAt": 10,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "druid-hidden-paths",
+      "name": "Hidden Paths",
+      "origin": "Circle of Dreams",
+      "classKey": "srd_druid",
+      "featureId": "druid:circle-of-dreams:hidden-paths",
+      "featureNames": [
+        "Hidden Paths"
+      ],
+      "acquiredAt": 10,
+      "maximum": {
+        "type": "formula",
+        "key": "wisdom-plus-one"
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "druid-faithful-summons",
+      "name": "Faithful Summons",
+      "origin": "Circle of the Shepherd",
+      "classKey": "srd_druid",
+      "featureId": "druid:circle-of-the-shepherd:faithful-summons",
+      "featureNames": [
+        "Faithful Summons"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "fighter-strength-before-death",
+      "name": "Strength Before Death",
+      "origin": "Samurai",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:samurai:strength-before-death",
+      "featureNames": [
+        "Strength Before Death"
+      ],
+      "acquiredAt": 18,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "fighter-unwavering-mark",
+      "name": "Unwavering Mark",
+      "origin": "Cavalier",
+      "classKey": "srd_fighter",
+      "featureId": "fighter:cavalier:unwavering-mark",
+      "featureNames": [
+        "Unwavering Mark"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "strength",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "bard-mantle-of-majesty",
+      "name": "Mantle of Majesty",
+      "origin": "College of Glamour",
+      "classKey": "srd_bard",
+      "featureId": "bard:college-of-glamour:mantle-of-majesty",
+      "featureNames": [
+        "Mantle of Majesty"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "bard-unbreakable-majesty",
+      "name": "Unbreakable Majesty",
+      "origin": "College of Glamour",
+      "classKey": "srd_bard",
+      "featureId": "bard:college-of-glamour:unbreakable-majesty",
+      "featureNames": [
+        "Unbreakable Majesty"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "bard-mantle-of-whispers",
+      "name": "Mantle of Whispers",
+      "origin": "College of Whispers",
+      "classKey": "srd_bard",
+      "featureId": "bard:college-of-whispers:mantle-of-whispers",
+      "featureNames": [
+        "Mantle of Whispers"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "bard-shadow-lore",
+      "name": "Shadow Lore",
+      "origin": "College of Whispers",
+      "classKey": "srd_bard",
+      "featureId": "bard:college-of-whispers:shadow-lore",
+      "featureNames": [
+        "Shadow Lore"
+      ],
+      "acquiredAt": 14,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "cleric-warding-flare",
+      "name": "Warding Flare",
+      "origin": "Light Domain",
+      "classKey": "srd_cleric",
+      "featureId": "cleric:light-domain:warding-flare",
+      "featureNames": [
+        "Warding Flare"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "cleric-wrath-of-the-storm",
+      "name": "Wrath of the Storm",
+      "origin": "Tempest Domain",
+      "classKey": "srd_cleric",
+      "featureId": "cleric:tempest-domain:wrath-of-the-storm",
+      "featureNames": [
+        "Wrath of the Storm"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "cleric-war-priest",
+      "name": "War Priest",
+      "origin": "War Domain",
+      "classKey": "srd_cleric",
+      "featureId": "cleric:war-domain:war-priest",
+      "featureNames": [
+        "War Priest"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "cleric-eyes-of-the-grave",
+      "name": "Eyes of the Grave",
+      "origin": "Grave Domain",
+      "classKey": "srd_cleric",
+      "featureId": "cleric:grave-domain:eyes-of-the-grave",
+      "featureNames": [
+        "Eyes of the Grave"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "cleric-sentinel-deaths-door",
+      "name": "Sentinel at Death’s Door",
+      "origin": "Grave Domain",
+      "classKey": "srd_cleric",
+      "featureId": "cleric:grave-domain:sentinel-at-death-s-door",
+      "featureNames": [
+        "Sentinel at Death’s Door"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "ranger-detect-portal",
+      "name": "Detect Portal",
+      "origin": "Horizon Walker",
+      "classKey": "srd_ranger",
+      "featureId": "ranger:horizon-walker:detect-portal",
+      "featureNames": [
+        "Detect Portal"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "ranger-ethereal-step",
+      "name": "Ethereal Step",
+      "origin": "Horizon Walker",
+      "classKey": "srd_ranger",
+      "featureId": "ranger:horizon-walker:ethereal-step",
+      "featureNames": [
+        "Ethereal Step"
+      ],
+      "acquiredAt": 7,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "ranger-hunters-sense",
+      "name": "Hunter’s Sense",
+      "origin": "Monster Slayer",
+      "classKey": "srd_ranger",
+      "featureId": "ranger:monster-slayer:hunter-s-sense",
+      "featureNames": [
+        "Hunter’s Sense"
+      ],
+      "acquiredAt": 3,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "ranger-magic-user-nemesis",
+      "name": "Magic-User’s Nemesis",
+      "origin": "Monster Slayer",
+      "classKey": "srd_ranger",
+      "featureId": "ranger:monster-slayer:magic-user-s-nemesis",
+      "featureNames": [
+        "Magic-User’s Nemesis"
+      ],
+      "acquiredAt": 11,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "rogue-spell-thief",
+      "name": "Spell Thief",
+      "origin": "Arcane Trickster",
+      "classKey": "srd_rogue",
+      "featureId": "rogue:arcane-trickster:spell-thief",
+      "featureNames": [
+        "Spell Thief"
+      ],
+      "acquiredAt": 17,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "rogue-unerring-eye",
+      "name": "Unerring Eye",
+      "origin": "Inquisitive",
+      "classKey": "srd_rogue",
+      "featureId": "rogue:inquisitive:unerring-eye",
+      "featureNames": [
+        "Unerring Eye"
+      ],
+      "acquiredAt": 13,
+      "maximum": {
+        "type": "abilityModifier",
+        "attribute": "wisdom",
+        "minimum": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "rogue-master-duelist",
+      "name": "Master Duelist",
+      "origin": "Swashbuckler",
+      "classKey": "srd_rogue",
+      "featureId": "rogue:swashbuckler:master-duelist",
+      "featureNames": [
+        "Master Duelist"
+      ],
+      "acquiredAt": 17,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "monk-wholeness-of-body",
+      "name": "Wholeness of Body",
+      "origin": "Way of the Open Hand",
+      "classKey": "srd_monk",
+      "featureId": "monk:way-of-the-open-hand:wholeness-of-body",
+      "featureNames": [
+        "Wholeness of Body"
+      ],
+      "acquiredAt": 6,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "paladin-holy-nimbus",
+      "name": "Holy Nimbus",
+      "origin": "Oath of Devotion",
+      "classKey": "srd_paladin",
+      "featureId": "paladin:oath-of-devotion:holy-nimbus",
+      "featureNames": [
+        "Holy Nimbus"
+      ],
+      "acquiredAt": 20,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "paladin-undying-sentinel",
+      "name": "Undying Sentinel",
+      "origin": "Oath of the Ancients",
+      "classKey": "srd_paladin",
+      "featureId": "paladin:oath-of-the-ancients:undying-sentinel",
+      "featureNames": [
+        "Undying Sentinel"
+      ],
+      "acquiredAt": 15,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "paladin-elder-champion",
+      "name": "Elder Champion",
+      "origin": "Oath of the Ancients",
+      "classKey": "srd_paladin",
+      "featureId": "paladin:oath-of-the-ancients:elder-champion",
+      "featureNames": [
+        "Elder Champion"
+      ],
+      "acquiredAt": 20,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "paladin-avenging-angel",
+      "name": "Avenging Angel",
+      "origin": "Oath of Vengeance",
+      "classKey": "srd_paladin",
+      "featureId": "paladin:oath-of-vengeance:avenging-angel",
+      "featureNames": [
+        "Avenging Angel"
+      ],
+      "acquiredAt": 20,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "paladin-invincible-conqueror",
+      "name": "Invincible Conqueror",
+      "origin": "Oath of Conquest",
+      "classKey": "srd_paladin",
+      "featureId": "paladin:oath-of-conquest:invincible-conqueror",
+      "featureNames": [
+        "Invincible Conqueror"
+      ],
+      "acquiredAt": 20,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    },
+    {
+      "id": "sorcerer-favored-by-the-gods",
+      "name": "Favored by the Gods",
+      "origin": "Divine Soul",
+      "classKey": "srd_sorcerer",
+      "featureId": "sorcerer:divine-soul:favored-by-the-gods",
+      "featureNames": [
+        "Favored by the Gods"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "shortRest"
+    },
+    {
+      "id": "sorcerer-tides-of-chaos",
+      "name": "Tides of Chaos",
+      "origin": "Wild Magic",
+      "classKey": "srd_sorcerer",
+      "featureId": "sorcerer:wild-magic:tides-of-chaos",
+      "featureNames": [
+        "Tides of Chaos"
+      ],
+      "acquiredAt": 1,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "manual"
+    },
+    {
+      "id": "sorcerer-wind-soul",
+      "name": "Wind Soul",
+      "origin": "Storm Sorcery",
+      "classKey": "srd_sorcerer",
+      "featureId": "sorcerer:storm-sorcery:wind-soul",
+      "featureNames": [
+        "Wind Soul"
+      ],
+      "acquiredAt": 18,
+      "maximum": {
+        "type": "fixed",
+        "value": 1
+      },
+      "recovery": "longRest"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "structuredDataSource": "5e-bits/5e-database, archived source tree src/2014/en, commit a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f",
+  "structuredDataLicense": "The upstream README identifies the SRD content as OGL 1.0a; consult the upstream README and license files. Catalogs are limited to the 2014 dataset and attributed to the official SRD 5.1 as directed."
+}

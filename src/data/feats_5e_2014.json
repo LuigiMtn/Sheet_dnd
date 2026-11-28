@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "ruleset": "dnd-5e-2014",
+  "source": "SRD 5.1",
+  "sourceVersion": "2014",
+  "structuredDataSource": "5e-bits/5e-database, archived source tree src/2014/en, commit a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f",
+  "feats": [
+    {
+      "index": "grappler",
+      "name": "Grappler",
+      "prerequisites": [
+        {
+          "ability_score": {
+            "index": "str",
+            "name": "STR",
+            "url": "/api/2014/ability-scores/str"
+          },
+          "minimum_score": 13
+        }
+      ],
+      "desc": [
+        "You’ve developed the Skills necessary to hold your own in close--quarters Grappling. You gain the following benefits:",
+        "- You have advantage on Attack Rolls against a creature you are Grappling.",
+        "- You can use your action to try to pin a creature Grappled by you. To do so, make another grapple check. If you succeed, you and the creature are both Restrained until the grapple ends."
+      ],
+      "url": "/api/2014/feats/grappler"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "structuredDataLicense": "The upstream README identifies the SRD content as OGL 1.0a; consult the upstream README and license files. Catalogs are limited to the 2014 dataset and attributed to the official SRD 5.1 as directed."
+}

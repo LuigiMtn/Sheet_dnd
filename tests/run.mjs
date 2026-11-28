@@ -1,0 +1,7 @@
+import './subclass-features.test.mjs'
+import './multiclass.test.mjs'
+import './spellcasting-stats.test.mjs'
+import './inventory.test.mjs'
+import './passive-perception.test.mjs'
+import './armor-class.test.mjs'
+import './character-save.test.mjs'

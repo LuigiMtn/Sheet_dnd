@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "ruleset": "dnd-5e-2014",
+  "xpThresholds": [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000],
+  "multiclassRequirements": {
+    "srd_barbarian": [{ "attributes": ["strength"] }],
+    "srd_bard": [{ "attributes": ["charisma"] }],
+    "srd_cleric": [{ "attributes": ["wisdom"] }],
+    "srd_druid": [{ "attributes": ["wisdom"] }],
+    "srd_fighter": [{ "attributes": ["strength", "dexterity"], "any": true }],
+    "srd_monk": [{ "attributes": ["dexterity"] }, { "attributes": ["wisdom"] }],
+    "srd_paladin": [{ "attributes": ["strength"] }, { "attributes": ["charisma"] }],
+    "srd_ranger": [{ "attributes": ["dexterity"] }, { "attributes": ["wisdom"] }],
+    "srd_rogue": [{ "attributes": ["dexterity"] }],
+    "srd_sorcerer": [{ "attributes": ["charisma"] }],
+    "srd_warlock": [{ "attributes": ["charisma"] }],
+    "srd_wizard": [{ "attributes": ["intelligence"] }]
+  },
+  "fullCasterClasses": ["srd_bard", "srd_cleric", "srd_druid", "srd_sorcerer", "srd_wizard"],
+  "halfCasterClasses": ["srd_paladin", "srd_ranger"],
+  "pactMagicClass": "srd_warlock",
+  "fullCasterSlots": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [3, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 2, 0, 0, 0, 0, 0, 0, 0],
+    [4, 3, 0, 0, 0, 0, 0, 0, 0],
+    [4, 3, 2, 0, 0, 0, 0, 0, 0],
+    [4, 3, 3, 0, 0, 0, 0, 0, 0],
+    [4, 3, 3, 1, 0, 0, 0, 0, 0],
+    [4, 3, 3, 2, 0, 0, 0, 0, 0],
+    [4, 3, 3, 3, 1, 0, 0, 0, 0],
+    [4, 3, 3, 3, 2, 0, 0, 0, 0],
+    [4, 3, 3, 3, 2, 1, 0, 0, 0],
+    [4, 3, 3, 3, 2, 1, 0, 0, 0],
+    [4, 3, 3, 3, 2, 1, 1, 0, 0],
+    [4, 3, 3, 3, 2, 1, 1, 0, 0],
+    [4, 3, 3, 3, 2, 1, 1, 1, 0],
+    [4, 3, 3, 3, 2, 1, 1, 1, 0],
+    [4, 3, 3, 3, 2, 1, 1, 1, 1],
+    [4, 3, 3, 3, 3, 1, 1, 1, 1],
+    [4, 3, 3, 3, 3, 2, 1, 1, 1],
+    [4, 3, 3, 3, 3, 2, 2, 1, 1]
+  ],
+  "pactMagicSlots": [
+    [0, 0], [1, 1], [2, 1], [2, 2], [2, 2], [2, 3], [2, 3], [2, 4], [2, 4], [2, 5], [2, 5],
+    [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [3, 5], [4, 5], [4, 5], [4, 5], [4, 5]
+  ],
+  "thirdCasters": [
+    { "classKey": "srd_fighter", "subclassId": "fighter:eldritch-knight" },
+    { "classKey": "srd_rogue", "subclassId": "rogue:arcane-trickster" }
+  ]
+}

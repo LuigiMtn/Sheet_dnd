@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "ruleset": "dnd-5e-2014",
+  "equipment": {
+    "records": 257,
+    "recordsWithSourceId": 237,
+    "recordsWithoutSourceId": 20,
+    "sourceIdMustMatchRulesIndex": true,
+    "categoryCounts": {
+      "Adventuring Gear": 86,
+      "Ammunition": 4,
+      "Armor": 13,
+      "Clothing": 6,
+      "Consumables": 7,
+      "Containers": 17,
+      "Mounts and Vehicles": 40,
+      "Shields": 1,
+      "Tools": 43,
+      "Weapons": 40
+    },
+    "structuredStats": {
+      "weapon": 40,
+      "armor": 13,
+      "shield": 1
+    },
+    "canonicalWeaponRecords": 37,
+    "unknownWeightIds": [
+      "srd-sling",
+      "srd-burglars-pack",
+      "srd-diplomats-pack",
+      "srd-dungeoneers-pack",
+      "srd-entertainers-pack",
+      "srd-explorers-pack",
+      "srd-priests-pack",
+      "srd-scholars-pack",
+      "srd-camel",
+      "srd-donkey",
+      "srd-mule",
+      "srd-elephant",
+      "srd-horse-draft",
+      "srd-horse-riding",
+      "srd-mastiff",
+      "srd-pony",
+      "srd-warhorse",
+      "srd-galley",
+      "srd-keelboat",
+      "srd-longship",
+      "srd-rowboat",
+      "srd-sailing-ship",
+      "srd-warship"
+    ],
+    "displayAliases": {
+      "srd-light-crossbow": "srd-crossbow-light",
+      "srd-hand-crossbow": "srd-crossbow-hand",
+      "srd-heavy-crossbow": "srd-crossbow-heavy"
+    }
+  },
+  "magicItems": {
+    "records": 376,
+    "recordsWithSourceRecord": 362,
+    "recordsWithoutSourceRecord": 14,
+    "recordsWithSourceIdMatchingSourceRecord": 362,
+    "unknownWeightRecords": 362,
+    "missingReferenceRecords": 281,
+    "recordsWithCharges": 7,
+    "recordsRequiringBaseItem": 13,
+    "displayRecords": 375,
+    "isCompleteSrdCatalog": false,
+    "displayAliases": {
+      "srd-potion-of-healing-common": "potion-of-healing"
+    }
+  }
+}

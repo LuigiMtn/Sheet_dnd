@@ -1,0 +1,68 @@
+-- PROPOSTA — NÃO EXECUTAR SEM REVISÃO E AUTORIZAÇÃO DO RESPONSÁVEL SUPABASE.
+-- O workspace não contém o schema/policies reais. Validar tipos, owner, grants,
+-- nome das colunas e política RLS no projeto correto antes de adaptar/aplicar.
+-- Esta proposta demonstra uma única operação compare-and-swap no servidor;
+-- não configura grants nem altera policy automaticamente.
+
+-- A versão esperada deve ser o updated_at recebido do banco ao carregar a ficha.
+-- UPDATE ... WHERE ... updated_at IS NOT DISTINCT FROM expected e RETURNING
+-- executam atomicamente numa única instrução/transação: concorrentes baseados na
+-- mesma versão terão no máximo um UPDATE confirmado.
+--
+-- SECURITY INVOKER é preferível para manter grants e RLS normais em vigor.
+-- O papel da aplicação precisa de EXECUTE na função e dos privilégios de UPDATE
+-- necessários; RLS deve autorizar somente o proprietário e a campanha adequada.
+-- Não conceder EXECUTE a anon/PUBLIC. Se for necessário SECURITY DEFINER, isso
+-- requer revisão separada do owner, search_path fixo, objetos qualificados,
+-- auth.uid(), RLS/FORCE RLS e prevenção de alteração de user_id/campaign_id.
+-- Se clientes mantiverem UPDATE direto, poderão contornar o protocolo RPC; os
+-- grants existentes precisam ser auditados antes de decidir restringi-los.
+
+-- Esboço de referência (não copiar sem validar os itens acima):
+-- CREATE FUNCTION public.save_character_if_unchanged(
+--   p_character_id uuid,
+--   p_expected_updated_at timestamptz,
+--   p_name text,
+--   p_class_name text,
+--   p_level integer,
+--   p_sheet jsonb
+-- ) RETURNS TABLE(saved boolean, new_updated_at timestamptz)
+-- LANGUAGE plpgsql
+-- SECURITY INVOKER
+-- SET search_path = pg_catalog, public
+-- AS $$
+-- DECLARE v_updated_at timestamptz;
+-- BEGIN
+--   IF auth.uid() IS NULL THEN
+--     RAISE EXCEPTION 'authentication required' USING ERRCODE = '42501';
+--   END IF;
+--
+--   UPDATE public.characters AS c
+--      SET name = p_name,
+--          class_name = p_class_name,
+--          level = p_level,
+--          sheet = p_sheet,
+--          updated_at = clock_timestamp()
+--    WHERE c.id = p_character_id
+--      AND c.user_id = auth.uid()
+--      AND c.updated_at IS NOT DISTINCT FROM p_expected_updated_at
+--   RETURNING c.updated_at INTO v_updated_at;
+--
+--   IF NOT FOUND THEN
+--     RETURN QUERY SELECT false, NULL::timestamptz;
+--     RETURN;
+--   END IF;
+--
+--   RETURN QUERY SELECT true, v_updated_at;
+-- END;
+-- $$;
+--
+-- Em Supabase, auth.uid() costuma residir no schema auth; valide a disponibilidade
+-- e mantenha a chamada qualificada, pois o search_path não inclui auth.
+-- Também validar se characters.user_id é UUID e se UPDATE exige checagem de
+-- membership da campanha além de ownership. Não aceitar user_id/campaign_id do
+-- cliente como parâmetros de escrita.
+--
+-- Após revisão, grants EXECUTE devem ser concedidos apenas aos papéis necessários
+-- e o acesso UPDATE direto só deve ser restringido após mapear todos os writers.
+-- Não incluir nem aplicar REVOKE/GRANT/RLS sem aprovação explícita.
