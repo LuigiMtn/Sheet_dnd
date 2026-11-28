@@ -37,7 +37,11 @@ jobs:
 
       - name: Run tests
         run: npm test
-
+      - name: Validate Supabase URL
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+        run: |
+          node -e "const u=process.env.VITE_SUPABASE_URL; if(!u || !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(u)) { console.error('URL do Supabase ausente ou invalida'); process.exit(1) } console.log('URL do Supabase valida')"
       - name: Build
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
